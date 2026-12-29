@@ -16,11 +16,13 @@ export default function BulbStory() {
   useEffect(() => {
     const el = section.current;
     const screens = [...el.querySelectorAll('.screen')];
+    const dots = [...el.querySelectorAll('.dots i')];
 
     // Show the text that matches the scroll position.
     const onScroll = () => {
       const index = Math.min(screens.length - 1, Math.floor(scrollProgress(el) * screens.length));
       screens.forEach((s, i) => s.classList.toggle('on', i === index));
+      dots.forEach((d, i) => d.classList.toggle('on', i === index));
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -71,7 +73,7 @@ export default function BulbStory() {
       <div className="pin">
         <div ref={stage} className="canvas" aria-hidden="true" />
         <div className="screen headline on">
-          <h1>Think bright.</h1>
+          <h1>Think <em>bright.</em></h1>
           <p>Software and AI, designed around one good idea.</p>
           <p className="links"><a href="#services">Explore services ›</a><a href="#contact">Start a project ›</a></p>
         </div>
@@ -82,6 +84,9 @@ export default function BulbStory() {
             <p>{c.text}</p>
           </div>
         ))}
+        <div className="dots" aria-hidden="true">
+          {['intro', ...chapters.map((c) => c.kicker)].map((k, i) => <i key={k} className={i ? '' : 'on'} />)}
+        </div>
       </div>
     </section>
   );
