@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thinks Solutions — Ideas, drawn into reality</title>
+  <meta name="description" content="Thinks Solutions designs and builds websites, mobile apps, cloud platforms and AI tools.">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>
+    // Apply the saved theme before first paint so the page does not flash.
+    try {
+      var t = localStorage.getItem('theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = t;
+    } catch (e) {}
+    document.documentElement.classList.add('js');
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-hidden="true"></canvas>
+
+  <header class="nav">
+    <a class="logo" href="#home">
+      <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
+        <path d="M16 2 29 9.5v13L16 30 3 22.500v-13z M3 9.500 16 17l13-7.500 M16 17v13"/>
+      </svg>
+      <span>thinks<b>solutions</b></span>
+    </a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu">
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#solutions">Solutions</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <button class="theme-btn" type="button">Blueprint mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero" data-shape="sphere" data-side="right">
+      <div class="col reveal">
+        <p class="tag">FIG. 01 — AN IDEA</p>
+        <h1>We turn <em>thinking</em> into working software.</h1>
+        <p class="lead">Thinks Solutions designs and builds websites, apps, cloud platforms and AI tools — from the first sketch to the live product.</p>
+        <div class="actions">
+          <a class="btn solid" href="#contact">Start a project</a>
+          <a class="btn" href="#services">See what we do</a>
+        </div>
+        <p class="hint">Drag the shape to rotate it. Scroll to reshape it.</p>
+      </div>
+    </section>
+
+    <section id="services" data-shape="cube" data-side="right">
+      <div class="col wide">
+        <p class="tag reveal">FIG. 02 — THE BUILDING BLOCKS</p>
+        <h2 class="reveal">Services</h2>
+        <div class="cards">
+          <article class="card reveal" data-morph="cube" tabindex="0">
+            <canvas class="icon" data-solid="cube"></canvas>
+            <h3>Web Development</h3>
+            <p>Fast, accessible websites and web apps that are easy to maintain.</p>
+          </article>
+          <article class="card reveal" data-morph="capsule" tabindex="0">
+            <canvas class="icon" data-solid="prism"></canvas>
+            <h3>Mobile Apps</h3>
+            <p>iOS and Android apps with one clear experience across every screen.</p>
+          </article>
+          <article class="card reveal" data-morph="wave" tabindex="0">
+            <canvas class="icon" data-solid="octa"></canvas>
+            <h3>Cloud &amp; DevOps</h3>
+            <p>Infrastructure, pipelines and monitoring so releases become routine.</p>
+          </article>
+          <article class="card reveal" data-morph="knot" tabindex="0">
+            <canvas class="icon" data-solid="icosa"></canvas>
+            <h3>AI &amp; Automation</h3>
+            <p>Assistants, document processing and workflows that remove busywork.</p>
+          </article>
+          <article class="card reveal" data-morph="torus" tabindex="0">
+            <canvas class="icon" data-solid="tetra"></canvas>
+            <h3>Cybersecurity</h3>
+            <p>Security reviews, hardening and access controls built in early.</p>
+          </article>
+          <article class="card reveal" data-morph="helix" tabindex="0">
+            <canvas class="icon" data-solid="pyramid"></canvas>
+            <h3>UI / UX Design</h3>
+            <p>Research, prototypes and design systems people understand quickly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="process" data-shape="helix" data-side="left">
+      <div class="col end">
+        <p class="tag reveal">FIG. 03 — THE SPIRAL</p>
+        <h2 class="reveal">How we work</h2>
+        <ol class="steps">
+          <li class="reveal"><h3>Think</h3><p>We learn your goals, users and limits, then write down what success means.</p></li>
+          <li class="reveal"><h3>Draft</h3><p>Wireframes and a clickable prototype, so you see it before we build it.</p></li>
+          <li class="reveal"><h3>Build</h3><p>Short sprints with a working demo at the end of each one.</p></li>
+          <li class="reveal"><h3>Grow</h3><p>Launch, measure, support and improve.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="solutions" data-shape="wave" data-side="right">
+      <div class="col">
+        <p class="tag reveal">FIG. 04 — THE LANDSCAPE</p>
+        <h2 class="reveal">Solutions we build</h2>
+        <ul class="rows">
+          <li class="reveal"><h3>Commerce</h3><p>Online stores, payments and inventory in one place.</p></li>
+          <li class="reveal"><h3>Operations</h3><p>Dashboards, CRM and ERP tools shaped around your team.</p></li>
+          <li class="reveal"><h3>Education</h3><p>Learning portals, live classes and progress tracking.</p></li>
+          <li class="reveal"><h3>Healthcare</h3><p>Booking, patient portals and secure records.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="about" data-shape="knot" data-side="left">
+      <div class="col end">
+        <p class="tag reveal">FIG. 05 — THE KNOT</p>
+        <h2 class="reveal">We like hard problems.</h2>
+        <p class="lead reveal">Thinks Solutions is an IT company built on a simple habit: understand the problem fully before writing code.</p>
+        <ul class="values">
+          <li class="reveal"><b>Plain language.</b> No jargon in plans or updates.</li>
+          <li class="reveal"><b>Visible progress.</b> You can try the work as it is built.</li>
+          <li class="reveal"><b>Yours to keep.</b> Clean code and documentation handed over.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="contact" data-shape="torus" data-side="right">
+      <div class="col">
+        <p class="tag reveal">FIG. 06 — THE LOOP</p>
+        <h2 class="reveal">Tell us what you're thinking.</h2>
+        <form class="reveal" id="contact-form">
+          <label>Name <input name="name" autocomplete="name" required></label>
+          <label>Email <input name="email" type="email" autocomplete="email" required></label>
+          <label>Project <textarea name="message" rows="4" required></textarea></label>
+          <button class="btn solid" type="submit">Send message</button>
+          <p class="form-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> Thinks Solutions</span>
+    <a href="mailto:hello@thinkssolutions.example">hello@thinkssolutions.example</a>
+  </footer>
+
+  <script src="js/vector3d.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
