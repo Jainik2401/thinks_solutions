@@ -3,7 +3,6 @@ import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
 import { mount, scrollProgress } from '@/lib/three-kit';
 import { makeBulb } from '@/lib/bulb';
-import { makeOrbit } from '@/lib/orbit';
 import { chapters } from '@/lib/content';
 
 const smooth = THREE.MathUtils.smoothstep;
@@ -26,20 +25,10 @@ export default function BulbStory() {
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
 
-    const pointer = { x: 0, y: 0 };
-    const onPointer = (e) => {
-      if (e.pointerType !== 'mouse') return;
-      pointer.x = e.clientX / window.innerWidth - 0.5;
-      pointer.y = e.clientY / window.innerHeight - 0.5;
-    };
-    window.addEventListener('pointermove', onPointer);
-
     const cleanup = mount(stage.current, (scene, camera) => {
       const bulb = makeBulb();
-      const orbit = makeOrbit();
-      scene.add(bulb.group, orbit.group);
+      scene.add(bulb.group);
       let shown = 0;
-      const look = { x: 0, y: 0 };
       return (time, ease) => {
         shown += (scrollProgress(el) - shown) * ease;
         const p = shown;
@@ -68,19 +57,10 @@ export default function BulbStory() {
         const boost = 1 + smooth(p, 0.45, 0.55) * (1 - smooth(p, 0.62, 0.7)) * 0.8;
         bulb.halo.scale.setScalar(2.6 * pulse * boost);
         bulb.light.intensity = 6 * pulse * boost;
-
-        // The camera drifts with the mouse, which gives the scene depth.
-        look.x += (pointer.x - look.x) * ease;
-        look.y += (pointer.y - look.y) * ease;
-        camera.position.x = look.x * 1.6;
-        camera.position.y = -look.y * 1.0;
-        camera.lookAt(0, 0, 0);
-        orbit.update(time, 1 - apart, wide, bulb.group.position);
       };
-    }, { bloom: [0.32, 0.4, 1.15] });
+    });
 
     return () => {
-      window.removeEventListener('pointermove', onPointer);
       window.removeEventListener('scroll', onScroll);
       cleanup();
     };

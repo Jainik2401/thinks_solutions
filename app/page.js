@@ -3,11 +3,10 @@ import logo from '@/public/logo.png';
 import Nav from '@/components/Nav';
 import BulbStory from '@/components/BulbStory';
 import Chip from '@/components/Chip';
-import Devices from '@/components/Devices';
 import Art from '@/components/Art';
 import Effects from '@/components/Effects';
 import ContactForm from '@/components/ContactForm';
-import { company, statement, services, steps } from '@/lib/content';
+import { company, statement, services } from '@/lib/content';
 
 export default function Home() {
   return (
@@ -23,7 +22,6 @@ export default function Home() {
         </section>
 
         <Chip />
-        <Devices />
 
         <section className="bento" id="services">
           <h2 className="reveal">Everything you need.<br /><span>One thoughtful team.</span></h2>
@@ -32,24 +30,11 @@ export default function Home() {
               <article key={s.title} className={`tile reveal ${s.size || ''} ${s.tone || ''}`}>
                 <h3>{s.title}</h3>
                 <p>{s.text}</p>
-                {/* Animated in the browser by <Art />. */}
-                <canvas data-art={s.art} width="560" height="560" aria-hidden="true" />
+                {/* The image is drawn in the browser by <Art />. */}
+                <img data-art={s.art} alt="" width="720" height="720" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
               </article>
             ))}
           </div>
-        </section>
-
-        <section className="steps" aria-labelledby="steps-title">
-          <h2 className="reveal" id="steps-title">How we work.</h2>
-          <ol>
-            {steps.map((s, i) => (
-              <li key={s.title} className={`reveal ${s.tone}`}>
-                <b aria-hidden="true">{i + 1}</b>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
-              </li>
-            ))}
-          </ol>
         </section>
 
         <section className="contact" id="contact">
