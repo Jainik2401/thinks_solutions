@@ -1,14 +1,17 @@
+import { Sora } from 'next/font/google';
 import './globals.css';
 
+const font = Sora({ subsets: ['latin'], display: 'swap' });
+
 export const metadata = {
-  title: 'Thinks Solutions — Think bright.',
-  description: 'Thinks Solutions designs and builds software and AI around one good idea.',
+  title: 'Thinks Solutions — Trading logic you can see',
+  description: 'Thinks Solutions builds trading dashboards, strategy automation, backtesting tools and risk controls.',
 };
 
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body className={font.className}>{children}</body>
     </html>
   );
 }
