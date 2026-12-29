@@ -63,7 +63,7 @@ export default function Chip() {
         pulse.position.set(1.5 + length * (1 - t), 0.02, z).applyMatrix4(turn);
       });
     };
-  }), []);
+  }, { bloom: [0.7, 0.4, 0.6] }), []);
 
   return (
     <section ref={section} className="chip" id="ai">
