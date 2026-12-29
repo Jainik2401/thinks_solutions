@@ -1,107 +1,84 @@
-import Scene from '@/components/Scene';
+import Image from 'next/image';
+import logo from '@/public/logo.png';
+import Engine from '@/components/Engine';
 import Effects from '@/components/Effects';
 import Nav from '@/components/Nav';
-import Services from '@/components/Services';
+import IdeaEngine from '@/components/IdeaEngine';
 import ContactForm from '@/components/ContactForm';
-import { company, steps, solutions, stack } from '@/lib/content';
+import SparkButton from '@/components/SparkButton';
+import { company, stages, services } from '@/lib/content';
 
 export default function Home() {
   return (
     <>
-      <div className="aurora" aria-hidden="true"><i /><i /><i /></div>
-      <Scene />
+      <Engine />
       <Effects />
       <Nav />
 
       <main>
-        <section id="home" className="hero" data-shape="sphere" data-x="1">
+        <section id="home" data-shape="bulb" data-x="0.73">
           <div className="col">
-            <p className="pill rise"><span /> Software studio · Web · Mobile · Cloud · AI</p>
-            <h1>
-              <span className="line"><span>We turn thinking</span></span>
-              <span className="line"><span>into <em>living</em></span></span>
-              <span className="line"><span><em>software.</em></span></span>
-            </h1>
-            <p className="lead rise">From the first sketch to the live product, we design and build digital experiences people enjoy using.</p>
+            <p className="eyebrow rise">AI studio · Software · Automation</p>
+            <h1 className="rise">Every smart product starts with a <em>spark.</em></h1>
+            <p className="lead rise">We turn your idea into AI that senses, thinks and acts for your business.</p>
             <div className="actions rise">
-              <a className="btn primary magnetic" href="#contact">Start a project →</a>
-              <a className="btn magnetic" href="#services">Explore services</a>
+              <a className="btn primary magnetic" href="#lab">Try the Idea Engine</a>
+              <SparkButton />
             </div>
+            <p className="hint rise">Click the bulb to fire it. Drag to turn it.</p>
           </div>
-          <a className="scroll-cue" href="#services" aria-label="Scroll to services"><span /></a>
         </section>
 
-        <div className="marquee" aria-label={`Technologies: ${stack.join(', ')}`}>
-          <div aria-hidden="true">
-            {[...stack, ...stack].map((s, i) => <span key={i}>{s}<b>✦</b></span>)}
-          </div>
+        <div id="think">
+          {stages.map((s, i) => (
+            <section key={s.label} className="stage-block" data-shape={s.shape} data-x={i % 2 ? '0.27' : '0.73'}>
+              <div className={i % 2 ? 'col end' : 'col'}>
+                <p className="number reveal" aria-hidden="true">0{i + 1}</p>
+                <p className="eyebrow reveal">How AI thinks · {s.label}</p>
+                <h2 className="reveal">{s.title}</h2>
+                <p className="lead reveal">{s.text}</p>
+              </div>
+            </section>
+          ))}
         </div>
 
-        <section id="services" data-shape="cube" data-x="1.45">
+        <section id="lab" data-shape="network" data-x="0.75">
           <div className="col wide">
-            <p className="eyebrow reveal">What we do</p>
-            <h2 className="reveal">Services that <em>move</em> you forward</h2>
-            <Services />
+            <p className="eyebrow reveal">Idea engine</p>
+            <h2 className="reveal">What could AI do for <em>you?</em></h2>
+            <IdeaEngine />
           </div>
         </section>
 
-        <section id="process" data-shape="helix" data-x="-1">
-          <div className="col end">
-            <p className="eyebrow reveal">How we work</p>
-            <h2 className="reveal">From thought to <em>launch</em></h2>
-            <ol className="timeline">
-              {steps.map((s, i) => (
-                <li key={s.title} className="reveal">
-                  <span>{i + 1}</span>
+        <section id="services" data-shape="brain" data-x="0.5" data-alpha="0.1">
+          <div className="full">
+            <p className="eyebrow reveal">Services</p>
+            <h2 className="reveal">Ideas we <em>build</em></h2>
+            <div className="cards">
+              {services.map((s) => (
+                <article key={s.title} className="panel card reveal">
+                  <span>{s.tag}</span>
                   <h3>{s.title}</h3>
                   <p>{s.text}</p>
-                </li>
+                </article>
               ))}
-            </ol>
-          </div>
-        </section>
-
-        <section id="solutions" data-shape="wave" data-x="1">
-          <div className="col">
-            <p className="eyebrow reveal">Solutions</p>
-            <h2 className="reveal">Built for <em>real</em> work</h2>
-            <ul className="rows">
-              {solutions.map((s) => (
-                <li key={s.title} className="reveal">
-                  <div><h3>{s.title}</h3><p>{s.text}</p></div>
-                  <b aria-hidden="true">↗</b>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-
-        <section id="about" data-shape="knot" data-x="-1">
-          <div className="col end">
-            <p className="eyebrow reveal">About us</p>
-            <h2 className="reveal">We love <em>hard</em> problems</h2>
-            <p className="lead reveal">{company.name} is built on a simple habit: understand the problem fully before writing code.</p>
-            <div className="values">
-              <div className="glass reveal"><h3>Plain language</h3><p>No jargon in plans or updates.</p></div>
-              <div className="glass reveal"><h3>Visible progress</h3><p>You can try the work as it is built.</p></div>
-              <div className="glass reveal"><h3>Yours to keep</h3><p>Clean code and documentation handed over.</p></div>
             </div>
           </div>
         </section>
 
-        <section id="contact" data-shape="torus" data-x="1">
+        <section id="contact" data-shape="bulb" data-x="0.73">
           <div className="col">
             <p className="eyebrow reveal">Contact</p>
-            <h2 className="reveal">Let&apos;s build <em>something</em></h2>
+            <h2 className="reveal">Got a spark? <em>Tell us.</em></h2>
             <ContactForm />
           </div>
         </section>
       </main>
 
       <footer>
-        <strong>{company.name}</strong>
+        <Image src={logo} alt="Thinks Solutions" sizes="180px" />
         <a href={`mailto:${company.email}`}>{company.email}</a>
-        <span>© {new Date().getFullYear()}</span>
+        <span>© {new Date().getFullYear()} {company.name}</span>
       </footer>
     </>
   );

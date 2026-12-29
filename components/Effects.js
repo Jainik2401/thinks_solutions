@@ -1,7 +1,7 @@
 'use client';
 import { useEffect } from 'react';
 
-// Page-wide motion: scroll reveals, progress bar, cursor glow and magnetic buttons.
+// Page-wide motion: scroll reveals, progress bar and magnetic buttons.
 export default function Effects() {
   useEffect(() => {
     const root = document.documentElement;
@@ -20,10 +20,6 @@ export default function Effects() {
       const max = root.scrollHeight - window.innerHeight;
       root.style.setProperty('--progress', max ? window.scrollY / max : 0);
     };
-    const onMove = (e) => {
-      root.style.setProperty('--cx', `${e.clientX}px`);
-      root.style.setProperty('--cy', `${e.clientY}px`);
-    };
 
     const fine = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
     const magnets = fine ? [...document.querySelectorAll('.magnetic')] : [];
@@ -39,12 +35,10 @@ export default function Effects() {
     });
 
     window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('pointermove', onMove);
     onScroll();
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', onScroll);
-      window.removeEventListener('pointermove', onMove);
       magnets.forEach((m) => {
         m.removeEventListener('pointermove', pull);
         m.removeEventListener('pointerleave', release);
@@ -55,7 +49,6 @@ export default function Effects() {
   return (
     <>
       <div className="progress" aria-hidden="true" />
-      <div className="glow" aria-hidden="true" />
     </>
   );
 }

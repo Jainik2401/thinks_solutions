@@ -1,23 +1,22 @@
 'use client';
 import { useState } from 'react';
+import Image from 'next/image';
+import logo from '@/public/logo.png';
 
-const links = ['services', 'process', 'solutions', 'about'];
+const links = [['think', 'How AI thinks'], ['lab', 'Idea engine'], ['services', 'Services']];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);
   return (
     <header className="nav">
-      <a className="logo" href="#home">
-        <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true">
-          <path d="M16 2 29 9.5v13L16 30 3 22.500v-13zM3 9.500 16 17l13-7.500M16 17v13" />
-        </svg>
-        thinks<b>solutions</b>
+      <a href="#home" className="logo">
+        <Image src={logo} alt="Thinks Solutions — home" priority sizes="90px" />
       </a>
       <button className="menu-btn" aria-expanded={open} aria-controls="menu" onClick={() => setOpen(!open)}>
         {open ? 'Close' : 'Menu'}
       </button>
       <nav id="menu" className={open ? 'open' : ''} onClick={() => setOpen(false)}>
-        {links.map((l) => <a key={l} href={`#${l}`}>{l}</a>)}
+        {links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         <a className="btn primary small" href="#contact">Let&apos;s talk</a>
       </nav>
     </header>

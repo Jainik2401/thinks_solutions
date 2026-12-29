@@ -16,7 +16,7 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="glass reveal" onSubmit={submit}>
+    <form className="panel reveal" onSubmit={submit}>
       <label>Name<input name="name" autoComplete="name" required /></label>
       <label>Email<input name="email" type="email" autoComplete="email" required /></label>
       <label>Tell us about your project<textarea name="message" rows={4} required /></label>

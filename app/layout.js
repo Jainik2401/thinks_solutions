@@ -1,11 +1,11 @@
-import { Space_Grotesk } from 'next/font/google';
+import { Poppins } from 'next/font/google';
 import './globals.css';
 
-const font = Space_Grotesk({ subsets: ['latin'], display: 'swap' });
+const font = Poppins({ subsets: ['latin'], weight: ['400', '500', '600', '800'], display: 'swap' });
 
 export const metadata = {
-  title: 'Thinks Solutions — Ideas, brought to life',
-  description: 'Thinks Solutions designs and builds websites, mobile apps, cloud platforms and AI tools.',
+  title: 'Thinks Solutions — AI that starts with an idea',
+  description: 'Thinks Solutions builds AI agents, copilots and software that turn ideas into working products.',
 };
 
 export default function RootLayout({ children }) {
