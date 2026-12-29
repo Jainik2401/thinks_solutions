@@ -1,10 +1,9 @@
 'use client';
 import { useEffect } from 'react';
 
-// Page-wide motion: scroll reveals, progress bar and magnetic buttons.
+// Scroll reveals, and the statement text that lights up word by word.
 export default function Effects() {
   useEffect(() => {
-    const root = document.documentElement;
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -14,41 +13,22 @@ export default function Effects() {
       });
     }, { threshold: 0.15 });
     document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-    root.classList.add('motion');
+    document.documentElement.classList.add('motion');
 
+    const words = [...document.querySelectorAll('.statement span')];
+    const block = document.querySelector('.statement p');
     const onScroll = () => {
-      const max = root.scrollHeight - window.innerHeight;
-      root.style.setProperty('--progress', max ? window.scrollY / max : 0);
+      const top = block.getBoundingClientRect().top;
+      const lit = ((window.innerHeight * 0.85 - top) / (window.innerHeight * 0.55)) * words.length;
+      words.forEach((w, i) => w.classList.toggle('lit', i < lit));
     };
-
-    const fine = window.matchMedia('(pointer: fine) and (prefers-reduced-motion: no-preference)').matches;
-    const magnets = fine ? [...document.querySelectorAll('.magnetic')] : [];
-    const pull = (e) => {
-      const b = e.currentTarget.getBoundingClientRect();
-      e.currentTarget.style.translate =
-        `${(e.clientX - b.left - b.width / 2) * 0.2}px ${(e.clientY - b.top - b.height / 2) * 0.35}px`;
-    };
-    const release = (e) => { e.currentTarget.style.translate = ''; };
-    magnets.forEach((m) => {
-      m.addEventListener('pointermove', pull);
-      m.addEventListener('pointerleave', release);
-    });
-
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
     return () => {
       observer.disconnect();
       window.removeEventListener('scroll', onScroll);
-      magnets.forEach((m) => {
-        m.removeEventListener('pointermove', pull);
-        m.removeEventListener('pointerleave', release);
-      });
     };
   }, []);
 
-  return (
-    <>
-      <div className="progress" aria-hidden="true" />
-    </>
-  );
+  return null;
 }

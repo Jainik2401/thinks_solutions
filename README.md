@@ -1,13 +1,13 @@
-# Thinks Solutions website (web 2: The Idea Engine)
+# Thinks Solutions website (web 3: Apple-style, realistic 3D)
 
-Next.js. The 3D vector scene is drawn on a plain canvas, with no 3D library.
+Next.js + Three.js.
 
     npm install
     npm run dev      # http://localhost:3000
 
-- Text, contact email and demo answers: `lib/content.js`
-- 3D shapes: `lib/shapes.js`
-- 3D drawing and signals: `components/Engine.js`
-- Logo: `public/logo.png`
+- Text and contact email: `lib/content.js`
+- 3D lightbulb: `lib/bulb.js`, scroll story: `components/BulbStory.js`
+- AI chip: `components/Chip.js`
+- Service tile art: `components/Art.js`
 
-The other design is on the `web-1` branch.
+Other designs are on the `web-1` and `web-2` branches.

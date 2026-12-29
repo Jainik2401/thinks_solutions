@@ -16,11 +16,11 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="panel reveal" onSubmit={submit}>
+    <form className="reveal" onSubmit={submit}>
       <label>Name<input name="name" autoComplete="name" required /></label>
       <label>Email<input name="email" type="email" autoComplete="email" required /></label>
       <label>Tell us about your project<textarea name="message" rows={4} required /></label>
-      <button className="btn primary" type="submit">Send message →</button>
+      <button className="btn" type="submit">Send message</button>
       <p className="note" role="status">{note}</p>
     </form>
   );
