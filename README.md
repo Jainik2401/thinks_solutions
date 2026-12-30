@@ -1,4 +1,4 @@
-# Thinks Solutions website (web 2: The Idea Engine)
+# Thinks Solutions website (web 5: IT company site with the Idea Engine design)
 
 Next.js. The 3D vector scene is drawn on a plain canvas, with no 3D library.
 

@@ -3,7 +3,10 @@ import { useState } from 'react';
 import Image from 'next/image';
 import logo from '@/public/logo.png';
 
-const links = [['think', 'How AI thinks'], ['lab', 'Idea engine'], ['services', 'Services']];
+const links = [
+  ['about', 'About'], ['services', 'Services'], ['process', 'Process'],
+  ['technologies', 'Technologies'], ['lab', 'Idea engine'], ['faq', 'FAQ'],
+];
 
 export default function Nav() {
   const [open, setOpen] = useState(false);

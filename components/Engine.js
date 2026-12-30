@@ -87,7 +87,7 @@ export default function Engine() {
       if (e.pointerType === 'mouse') { mouse.x = e.clientX; mouse.y = e.clientY; }
     };
     const onDown = (e) => {
-      if (e.target.closest('a, button, input, textarea, label, .panel, h1, h2, h3, p')) return;
+      if (e.target.closest('a, button, input, textarea, label, .panel, footer, h1, h2, h3, p')) return;
       burst(e.clientX, e.clientY);
       if (e.pointerType === 'mouse') {
         drag = { x: e.clientX, y: e.clientY };

@@ -6,7 +6,23 @@ import Nav from '@/components/Nav';
 import IdeaEngine from '@/components/IdeaEngine';
 import ContactForm from '@/components/ContactForm';
 import SparkButton from '@/components/SparkButton';
-import { company, stages, services } from '@/lib/content';
+import {
+  company, stages, services, about, itServices, process, technologies, sectors, engagement, faqs, roles,
+} from '@/lib/content';
+
+function Cards({ items }) {
+  return (
+    <div className="cards">
+      {items.map((item) => (
+        <article key={item.title} className="panel card reveal">
+          <span>{item.tag}</span>
+          <h3>{item.title}</h3>
+          <p>{item.text}</p>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export default function Home() {
   return (
@@ -26,6 +42,19 @@ export default function Home() {
               <SparkButton />
             </div>
             <p className="hint rise">Click the bulb to fire it. Drag to turn it.</p>
+          </div>
+        </section>
+
+        <section id="about" data-shape="sense" data-x="0.77">
+          <div className="col wide">
+            <p className="eyebrow reveal">About us</p>
+            <h2 className="reveal">Technology with <em>thought</em> behind it</h2>
+            <p className="lead reveal">{about.text}</p>
+            <div className="stack">
+              {about.points.map(([title, text]) => (
+                <div key={title} className="panel point reveal"><h3>{title}</h3><p>{text}</p></div>
+              ))}
+            </div>
           </div>
         </section>
 
@@ -54,13 +83,75 @@ export default function Home() {
           <div className="full">
             <p className="eyebrow reveal">Services</p>
             <h2 className="reveal">Ideas we <em>build</em></h2>
+            <h3 className="group reveal">AI solutions</h3>
+            <Cards items={services} />
+            <h3 className="group reveal">IT services</h3>
+            <Cards items={itServices} />
+          </div>
+        </section>
+
+        <section id="process" data-shape="agents" data-x="0.25">
+          <div className="col end">
+            <p className="eyebrow reveal">Our process</p>
+            <h2 className="reveal">From first call to <em>launch</em></h2>
+            <ol className="timeline">
+              {process.map(([title, text]) => (
+                <li key={title} className="panel reveal"><h3>{title}</h3><p>{text}</p></li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section id="technologies" data-shape="network" data-x="0.5" data-alpha="0.12">
+          <div className="full">
+            <p className="eyebrow reveal">Technologies</p>
+            <h2 className="reveal">Tools we <em>use</em></h2>
             <div className="cards">
-              {services.map((s) => (
-                <article key={s.title} className="panel card reveal">
-                  <span>{s.tag}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.text}</p>
+              {Object.entries(technologies).map(([group, items]) => (
+                <article key={group} className="panel card reveal">
+                  <h3>{group}</h3>
+                  <ul className="tags">{items.map((t) => <li key={t}>{t}</li>)}</ul>
                 </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="industries" data-shape="sense" data-x="0.77">
+          <div className="col wide">
+            <p className="eyebrow reveal">Industries</p>
+            <h2 className="reveal">Built for <em>your</em> field</h2>
+            <div className="pairs">
+              {sectors.map(([title, text]) => (
+                <div key={title} className="panel point reveal"><h3>{title}</h3><p>{text}</p></div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="engagement" data-shape="brain" data-x="0.5" data-alpha="0.1">
+          <div className="full">
+            <p className="eyebrow reveal">Working together</p>
+            <h2 className="reveal">Choose how we <em>work</em></h2>
+            <Cards items={engagement} />
+            <div className="panel careers reveal">
+              <div>
+                <h3>Careers at {company.name}</h3>
+                <p>Like solving problems? Send us your work. We are glad to hear from:</p>
+                <ul className="tags">{roles.map((r) => <li key={r}>{r}</li>)}</ul>
+              </div>
+              <a className="btn" href={`mailto:${company.email}?subject=Career%20enquiry`}>Send your CV</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="faq" data-shape="network" data-x="0.77">
+          <div className="col wide">
+            <p className="eyebrow reveal">FAQ</p>
+            <h2 className="reveal">Questions, <em>answered</em></h2>
+            <div className="stack">
+              {faqs.map(([q, answer]) => (
+                <details key={q} className="panel reveal"><summary>{q}</summary><p>{answer}</p></details>
               ))}
             </div>
           </div>
@@ -76,9 +167,28 @@ export default function Home() {
       </main>
 
       <footer>
-        <Image src={logo} alt="Thinks Solutions" sizes="180px" />
-        <a href={`mailto:${company.email}`}>{company.email}</a>
-        <span>© {new Date().getFullYear()} {company.name}</span>
+        <div className="columns">
+          <div>
+            <Image src={logo} alt="Thinks Solutions" sizes="180px" />
+            <p>Software, cloud and AI, built around your idea.</p>
+          </div>
+          <nav aria-label="Company">
+            <h3>Company</h3>
+            <a href="#about">About</a>
+            <a href="#process">Process</a>
+            <a href="#engagement">Careers</a>
+            <a href="#faq">FAQ</a>
+          </nav>
+          <nav aria-label="Services">
+            <h3>Services</h3>
+            {itServices.slice(0, 5).map((item) => <a key={item.title} href="#services">{item.title}</a>)}
+          </nav>
+          <div>
+            <h3>Contact</h3>
+            <a href={`mailto:${company.email}`}>{company.email}</a>
+          </div>
+        </div>
+        <p className="copyright">© {new Date().getFullYear()} {company.name}</p>
       </footer>
     </>
   );
